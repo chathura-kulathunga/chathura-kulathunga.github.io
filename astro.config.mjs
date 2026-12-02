@@ -3,7 +3,7 @@ import sanity from '@sanity/astro';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://chathura-kulathunga.github.io',
+  site: 'https://chathurakulathunga.com',
   prefetch: {
     prefetchAll: true,
     defaultStrategy: 'viewport',
