@@ -61,12 +61,13 @@ const portableComponents = {
   <div class="max-w-4xl mx-auto px-6 md:px-16 py-10 md:py-14">
 
     <a
+      id="vault-back-link"
       href={`/vault?sector=${sectorSlug}`}
       data-astro-prefetch="load"
       class="inline-flex items-center gap-2 text-xs font-black text-zinc-500 hover:text-zinc-900 dark:hover:text-white mb-10 transition-colors uppercase tracking-[0.2em]"
     >
       <span>←</span>
-      <span>Back to {sectorLabel}</span>
+      <span id="vault-back-label">Back to {sectorLabel}</span>
     </a>
 
     <header class="mb-10">
@@ -178,4 +179,53 @@ const portableComponents = {
     )}
 
   </div>
+
+  <script>
+    const RETURN_KEY = 'ck_vault_return';
+    const normalizePath = (p: string) => p.replace(/\/+$/, '');
+
+    const initVaultBackLink = () => {
+      const backLink = document.getElementById('vault-back-link') as HTMLAnchorElement | null;
+      const backLabel = document.getElementById('vault-back-label');
+      if (!backLink || !backLabel) return;
+
+      let matched = false;
+
+      try {
+        const raw = sessionStorage.getItem(RETURN_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          if (saved.href && normalizePath(saved.href) === normalizePath(window.location.pathname)) {
+            matched = true;
+            if (saved.sector === 'all') {
+              backLink.setAttribute('href', '/vault');
+              backLabel.textContent = 'Back to All Works';
+            } else if (saved.sector) {
+              backLink.setAttribute('href', `/vault?sector=${saved.sector}`);
+            }
+          }
+        }
+      } catch {}
+
+      if (!backLink.dataset.bound) {
+        backLink.dataset.bound = 'true';
+        backLink.addEventListener('click', () => {
+          if (!matched) return;
+          try {
+            const raw = sessionStorage.getItem(RETURN_KEY);
+            if (!raw) return;
+            const saved = JSON.parse(raw);
+            saved.shouldRestoreScroll = true;
+            sessionStorage.setItem(RETURN_KEY, JSON.stringify(saved));
+          } catch {}
+        });
+      }
+    };
+
+    if (!(window as any).__ckDetailBackBound) {
+      (window as any).__ckDetailBackBound = true;
+      document.addEventListener('astro:page-load', initVaultBackLink);
+    }
+    initVaultBackLink();
+  </script>
 </Layout>

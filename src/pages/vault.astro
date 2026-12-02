@@ -202,6 +202,7 @@ const tabs = [
 
   <script>
     const validSectors = ['all', 'software', 'cybersecurity', 'robotics', 'sports', 'music', 'psychology'];
+    const RETURN_KEY = 'ck_vault_return';
 
     const initVault = () => {
       if (!window.location.pathname.startsWith('/vault')) return;
@@ -218,11 +219,15 @@ const tabs = [
       const subtitle = document.getElementById('vault-subtitle');
       const tabs = document.querySelectorAll('.vault-tab');
       const cards = document.querySelectorAll('.vault-card');
+      const cardLinks = document.querySelectorAll('.vault-card a');
       const emptyBox = document.getElementById('vault-empty');
       const resetBtn = document.getElementById('vault-reset-btn');
 
+      let activeSector = 'all';
+
       const applySector = (sector: string, pushHistory = false) => {
         const safe = validSectors.includes(sector) ? sector : 'all';
+        activeSector = safe;
 
         if (pushHistory) {
           const targetUrl = safe === 'all' ? '/vault' : `/vault?sector=${safe}`;
@@ -265,6 +270,25 @@ const tabs = [
         });
       });
 
+      cardLinks.forEach((link) => {
+        const el = link as HTMLAnchorElement;
+        if (el.dataset.returnBound) return;
+        el.dataset.returnBound = 'true';
+        el.addEventListener('click', () => {
+          try {
+            sessionStorage.setItem(
+              RETURN_KEY,
+              JSON.stringify({
+                sector: activeSector,
+                href: el.getAttribute('href') || '',
+                scrollY: window.scrollY,
+                shouldRestoreScroll: false,
+              }),
+            );
+          } catch {}
+        });
+      });
+
       if (resetBtn && !resetBtn.dataset.bound) {
         resetBtn.dataset.bound = 'true';
         resetBtn.addEventListener('click', () => applySector('all', true));
@@ -272,6 +296,27 @@ const tabs = [
 
       const initialSector = params.get('sector') || 'all';
       applySector(initialSector, false);
+
+      // Restore scroll position near the clicked article when returning via the detail Back button
+      try {
+        const raw = sessionStorage.getItem(RETURN_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          if (saved.shouldRestoreScroll) {
+            saved.shouldRestoreScroll = false;
+            sessionStorage.setItem(RETURN_KEY, JSON.stringify(saved));
+
+            requestAnimationFrame(() => {
+              if (typeof saved.scrollY === 'number') {
+                window.scrollTo({ top: saved.scrollY, behavior: 'instant' as ScrollBehavior });
+              } else if (saved.href) {
+                const target = document.querySelector(`.vault-card a[href="${saved.href}"]`);
+                target?.scrollIntoView({ block: 'center', behavior: 'instant' as ScrollBehavior });
+              }
+            });
+          }
+        }
+      } catch {}
 
       if ((window as any).__ckVaultPopHandler) {
         window.removeEventListener('popstate', (window as any).__ckVaultPopHandler);
