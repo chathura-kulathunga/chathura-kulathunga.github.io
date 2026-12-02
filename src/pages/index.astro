@@ -93,14 +93,16 @@ import Layout from '../layouts/Layout.astro';
     </div>
   </div>
 
-  <div id="gallery-lightbox" class="lightbox fixed inset-0 z-100 hidden bg-zinc-900/95 dark:bg-black/95 backdrop-blur-md items-center justify-center p-4 opacity-0 transition-opacity duration-300">
-    <div class="relative flex flex-col items-end">
-      <button id="close-lightbox" aria-label="Close image" class="mb-3 text-white/60 hover:text-white transition-all duration-300 cursor-pointer p-2 z-50 bg-white/10 hover:bg-white/20 rounded-full backdrop-blur-sm shadow-xl">
+  <div id="gallery-lightbox" class="lightbox fixed inset-0 z-100 h-dvh w-screen hidden flex-col bg-zinc-900/95 dark:bg-black/95 backdrop-blur-md p-4 sm:p-6 opacity-0 transition-opacity duration-300">
+    <div class="w-full max-w-4xl mx-auto flex justify-end shrink-0 pb-3">
+      <button id="close-lightbox" aria-label="Close image" class="shrink-0 text-white/70 hover:text-white transition-all duration-300 cursor-pointer p-2.5 bg-white/10 hover:bg-white/20 rounded-full backdrop-blur-sm shadow-xl">
         <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
         </svg>
       </button>
-      <img id="lightbox-image" src="" alt="Expanded archive photo" class="max-w-[85vw] md:max-w-2xl max-h-[75vh] object-contain drop-shadow-2xl scale-95 transition-transform duration-500 ease-out pointer-events-none rounded-sm border border-zinc-800" />
+    </div>
+    <div id="lightbox-stage" class="flex-1 min-h-0 w-full max-w-4xl mx-auto flex items-center justify-center overflow-hidden">
+      <img id="lightbox-image" src="" alt="Expanded archive photo" class="max-w-full max-h-full w-auto h-auto object-contain drop-shadow-2xl scale-95 transition-transform duration-500 ease-out pointer-events-none rounded-sm border border-zinc-800" />
     </div>
   </div>
 
@@ -109,6 +111,7 @@ import Layout from '../layouts/Layout.astro';
 <script>
   const setupGalleryEngine = () => {
     const lightbox = document.getElementById('gallery-lightbox');
+    const lightboxStage = document.getElementById('lightbox-stage');
     const lightboxImg = document.getElementById('lightbox-image') as HTMLImageElement | null;
     const closeBtn = document.getElementById('close-lightbox');
     const galleryTriggers = document.querySelectorAll('.gallery-img');
@@ -141,7 +144,7 @@ import Layout from '../layouts/Layout.astro';
 
     closeBtn?.addEventListener('click', closeModal);
     lightbox?.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeModal();
+      if (e.target === lightbox || e.target === lightboxStage) closeModal();
     });
 
     let isDown = false;
