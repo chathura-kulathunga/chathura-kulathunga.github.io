@@ -2,7 +2,54 @@
 import "../styles/global.css";
 import { ClientRouter } from "astro:transitions";
 
-const { title = "CK // Vault" } = Astro.props;
+const {
+  title = "Chathura Kulathunga | Software Engineer & CK Vault",
+  description = "Official portfolio and CK Vault of Chathura Kulathunga — Software Engineering undergraduate, full-stack developer, networking & cybersecurity enthusiast, and 1st Dan Shotokan Karate instructor.",
+  image = "/Chathura-Kulathunga-2025.jpg",
+} = Astro.props;
+
+const siteUrl = Astro.site ?? new URL("https://chathurakulathunga.com");
+const canonicalURL = new URL(Astro.url.pathname, siteUrl);
+const ogImageURL = new URL(image, siteUrl);
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://chathurakulathunga.com/#person",
+      name: "Chathura Kulathunga",
+      alternateName: ["A.C.P. Kulathunga", "CK Vault", "CK // Vault"],
+      url: "https://chathurakulathunga.com/",
+      image: "https://chathurakulathunga.com/Chathura-Kulathunga-2025.jpg",
+      jobTitle: "Software Engineering Undergraduate & Shotokan Karate Instructor",
+      alumniOf: [
+        {
+          "@type": "CollegeOrUniversity",
+          name: "Birmingham City University",
+        },
+        {
+          "@type": "HighSchool",
+          name: "Ananda College",
+        },
+      ],
+      sameAs: [
+        "https://github.com/chathura-kulathunga",
+        "https://www.linkedin.com/in/chathura-kulathunga-b75817276",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://chathurakulathunga.com/#website",
+      name: "CK // Vault",
+      alternateName: "CK Vault",
+      url: "https://chathurakulathunga.com/",
+      author: {
+        "@id": "https://chathurakulathunga.com/#person",
+      },
+    },
+  ],
+};
 
 const pathname = Astro.url.pathname;
 const isHome =
@@ -34,6 +81,32 @@ const navItems = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <title>{title}</title>
+
+    <!-- Primary SEO -->
+    <meta name="description" content={description} />
+    <meta name="author" content="Chathura Kulathunga" />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Open Graph / LinkedIn / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CK // Vault" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageURL} />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData)}
+    />
 
     {isHome && (
       <link
