@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sanity from '@sanity/astro';
+import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
@@ -15,6 +16,7 @@ export default defineConfig({
       useCdn: false,
       apiVersion: '2024-05-30',
     }),
+    sitemap(),
   ],
   vite: {
     plugins: [tailwindcss()],
