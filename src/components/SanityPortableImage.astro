@@ -9,7 +9,7 @@ const src = node?.asset ? optimizedImg(node, 1200) : '';
   <figure class="my-8">
     <img
       src={src}
-      alt={node.alt || 'Article visual'}
+      alt={node.alt || node.caption || 'Technical diagram and project visual by Chathura Pramuditha Kulathunga'}
       loading="lazy"
       decoding="async"
       class="w-full h-auto rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-lg"
