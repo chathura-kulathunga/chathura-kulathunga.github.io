@@ -1,139 +1,162 @@
 ---
-import { sanityClient } from 'sanity:client';
-import Layout from '../layouts/Layout.astro';
-import { optimizedImg } from '../lib/sanity';
+import { sanityClient } from "sanity:client";
+import Layout from "../layouts/Layout.astro";
+import { optimizedImg } from "../lib/sanity";
 
-const [
-  projects,
-  labs,
-  robotics,
-  milestones,
-  music,
-  psychology,
-] = await Promise.all([
-  sanityClient.fetch(`*[_type == "softwareProject" && defined(slug.current) && isVisible != false] | order(coalesce(displayOrder, 999) asc, _createdAt desc)`),
-  sanityClient.fetch(`*[_type == "cyberLab" && defined(slug.current) && isVisible != false] | order(coalesce(displayOrder, 999) asc, _createdAt desc)`),
-  sanityClient.fetch(`*[_type == "roboticsProject" && defined(slug.current) && isVisible != false] | order(coalesce(displayOrder, 999) asc, _createdAt desc)`),
-  sanityClient.fetch(`*[_type == "dojoMilestone" && defined(slug.current) && isVisible != false] | order(coalesce(displayOrder, 999) asc, date desc)`),
-  sanityClient.fetch(`*[_type == "musicProject" && defined(slug.current) && isVisible != false] | order(coalesce(displayOrder, 999) asc, _createdAt desc)`),
-  sanityClient.fetch(`*[_type == "psychologyEntry" && defined(slug.current) && isVisible != false] | order(coalesce(displayOrder, 999) asc, date desc)`),
-]);
+const [projects, labs, robotics, milestones, music, psychology] =
+  await Promise.all([
+    sanityClient.fetch(
+      `*[_type == "softwareProject" && defined(slug.current) && isVisible != false] | order(coalesce(displayOrder, 999) asc, _createdAt desc)`,
+    ),
+    sanityClient.fetch(
+      `*[_type == "cyberLab" && defined(slug.current) && isVisible != false] | order(coalesce(displayOrder, 999) asc, _createdAt desc)`,
+    ),
+    sanityClient.fetch(
+      `*[_type == "roboticsProject" && defined(slug.current) && isVisible != false] | order(coalesce(displayOrder, 999) asc, _createdAt desc)`,
+    ),
+    sanityClient.fetch(
+      `*[_type == "dojoMilestone" && defined(slug.current) && isVisible != false] | order(coalesce(displayOrder, 999) asc, date desc)`,
+    ),
+    sanityClient.fetch(
+      `*[_type == "musicProject" && defined(slug.current) && isVisible != false] | order(coalesce(displayOrder, 999) asc, _createdAt desc)`,
+    ),
+    sanityClient.fetch(
+      `*[_type == "psychologyEntry" && defined(slug.current) && isVisible != false] | order(coalesce(displayOrder, 999) asc, date desc)`,
+    ),
+  ]);
 
 const allItems = [
   ...projects.map((item: any) => ({
-    sector: 'software',
-    label: 'Software',
-    accent: 'neutral',
+    sector: "software",
+    label: "Software",
+    accent: "neutral",
     href: `/project/${item.slug.current}`,
     title: item.title,
-    summary: item.description || 'View full system documentation.',
+    summary: item.description || "View full system documentation.",
     image: item.mainImage,
   })),
   ...labs.map((item: any) => ({
-    sector: 'cybersecurity',
-    label: 'Cybersec',
-    accent: 'red',
+    sector: "cybersecurity",
+    label: "Cybersec",
+    accent: "red",
     href: `/labs/${item.slug.current}`,
     title: item.title,
-    summary: item.executiveSummary || 'View full security report.',
+    summary: item.executiveSummary || "View full security report.",
     image: item.coverImage,
   })),
   ...robotics.map((item: any) => ({
-    sector: 'robotics',
-    label: 'Robotics',
-    accent: 'neutral',
+    sector: "robotics",
+    label: "Robotics",
+    accent: "neutral",
     href: `/robotics/${item.slug.current}`,
     title: item.title,
-    summary: item.summary || 'View hardware build documentation.',
+    summary: item.summary || "View hardware build documentation.",
     image: item.coverImage,
   })),
   ...milestones.map((item: any) => ({
-    sector: 'sports',
-    label: 'Shotokan',
-    accent: 'amber',
+    sector: "sports",
+    label: "Shotokan",
+    accent: "amber",
     href: `/dojo/${item.slug.current}`,
     title: item.title,
-    summary: item.shortSummary || 'View 1st Dan milestone records inside.',
+    summary: item.shortSummary || "View 1st Dan milestone records inside.",
     image: item.coverImage,
   })),
   ...music.map((item: any) => ({
-    sector: 'music',
-    label: 'Music',
-    accent: 'neutral',
+    sector: "music",
+    label: "Music",
+    accent: "neutral",
     href: `/music/${item.slug.current}`,
     title: item.title,
-    summary: item.summary || 'View audio session notes.',
+    summary: item.summary || "View audio session notes.",
     image: item.coverImage,
   })),
   ...psychology.map((item: any) => ({
-    sector: 'psychology',
-    label: 'Psychology',
-    accent: 'neutral',
+    sector: "psychology",
+    label: "Psychology",
+    accent: "neutral",
     href: `/psychology/${item.slug.current}`,
     title: item.title,
-    summary: item.summary || 'Read full behavioral writeup.',
+    summary: item.summary || "Read full behavioral writeup.",
     image: item.coverImage,
   })),
 ];
 
-const sectorMeta: Record<string, { title: string; subtitle: string; count: number }> = {
+const sectorMeta: Record<
+  string,
+  { title: string; subtitle: string; count: number }
+> = {
   all: {
-    title: 'The Vault.',
-    subtitle: 'Software, networking labs, hardware builds, and personal records.',
+    title: "The Vault.",
+    subtitle:
+      "Software, networking labs, hardware builds, and personal records.",
     count: allItems.length,
   },
   software: {
-    title: 'Software Architecture.',
-    subtitle: 'Full-stack web systems, desktop tools, and mobile applications.',
+    title: "Software Architecture.",
+    subtitle: "Full-stack web systems, desktop tools, and mobile applications.",
     count: projects.length,
   },
   cybersecurity: {
-    title: 'Offensive Security.',
-    subtitle: 'Vulnerability research, network labs, and penetration testing writeups.',
+    title: "Offensive Security.",
+    subtitle:
+      "Vulnerability research, network labs, and penetration testing writeups.",
     count: labs.length,
   },
   robotics: {
-    title: 'Hardware & Robotics.',
-    subtitle: 'ESP32, Arduino, wireless telemetry, and embedded sensor builds.',
+    title: "Hardware & Robotics.",
+    subtitle: "ESP32, Arduino, wireless telemetry, and embedded sensor builds.",
     count: robotics.length,
   },
   sports: {
-    title: 'Sports & Martial Arts.',
-    subtitle: '1st Dan Shotokan Karate training, instruction, and field sports.',
+    title: "Sports & Martial Arts.",
+    subtitle:
+      "1st Dan Shotokan Karate training, instruction, and field sports.",
     count: milestones.length,
   },
   music: {
-    title: 'Music & Audio.',
-    subtitle: 'Centered on electric guitar and keyboard practice, alongside small custom sound builds.',
+    title: "Music & Audio.",
+    subtitle:
+      "Centered on electric guitar and keyboard practice, alongside small custom sound builds.",
     count: music.length,
   },
   psychology: {
-    title: 'Behavioral Science.',
-    subtitle: 'Continuous study of the human mind, practical support for people, and meditation.',
+    title: "Behavioral Science.",
+    subtitle:
+      "Continuous study of the human mind, practical support for people, and meditation.",
     count: psychology.length,
   },
 };
 
 const tabs = [
-  { id: 'all', label: 'All Works' },
-  { id: 'software', label: 'Software' },
-  { id: 'cybersecurity', label: 'Cybersec' },
-  { id: 'robotics', label: 'Robotics' },
-  { id: 'sports', label: 'Sports' },
-  { id: 'music', label: 'Music' },
-  { id: 'psychology', label: 'Psychology' },
+  { id: "all", label: "All Works" },
+  { id: "software", label: "Software" },
+  { id: "cybersecurity", label: "Cybersec" },
+  { id: "robotics", label: "Robotics" },
+  { id: "sports", label: "Sports" },
+  { id: "music", label: "Music" },
+  { id: "psychology", label: "Psychology" },
 ];
 ---
 
-<Layout title="The Vault | CK">
+<Layout
+  title="The Vault | Chathura Pramuditha Kulathunga"
+  description="Explore The Vault of Chathura Pramuditha Kulathunga — software engineering projects, offensive security labs, ESP32 & Arduino robotics builds, Shotokan Karate milestones, music, and behavioral psychology records."
+>
   <section class="max-w-7xl mx-auto px-6 md:px-12 py-10 md:py-14 min-h-screen">
-
     <header class="mb-8">
-      <h1 id="vault-heading" class="text-4xl md:text-5xl font-black text-zinc-900 dark:text-white tracking-tight mb-3">
+      <h1
+        id="vault-heading"
+        class="text-4xl md:text-5xl font-black text-zinc-900 dark:text-white tracking-tight mb-3"
+      >
         The Vault.
       </h1>
-      <p id="vault-subtitle" class="text-zinc-500 dark:text-zinc-400 max-w-2xl text-sm md:text-base">
-        Selected engineering systems, offensive security labs, hardware builds, and discipline records.
+      <p
+        id="vault-subtitle"
+        class="text-zinc-500 dark:text-zinc-400 max-w-2xl text-sm md:text-base"
+      >
+        Selected engineering systems, offensive security labs, hardware builds,
+        and discipline records.
       </p>
     </header>
 
@@ -152,22 +175,33 @@ const tabs = [
     </div>
 
     {/* Unified Project Grid */}
-    <ul id="vault-grid" class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12">
+    <ul
+      id="vault-grid"
+      class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12"
+    >
       {allItems.map((item) => (
         <li data-item-sector={item.sector} class="vault-card group">
-          <a href={item.href} data-astro-prefetch="viewport" class="block w-full">
-            <div class={`w-full aspect-4/3 bg-zinc-200 dark:bg-zinc-900 rounded-2xl overflow-hidden mb-5 relative shadow-sm ${item.accent === 'red' ? 'border border-red-500/20' : 'border border-zinc-200/60 dark:border-zinc-800/60'}`}>
+          <a
+            href={item.href}
+            data-astro-prefetch="viewport"
+            class="block w-full"
+          >
+            <div
+              class={`w-full aspect-4/3 bg-zinc-200 dark:bg-zinc-900 rounded-2xl overflow-hidden mb-5 relative shadow-sm ${item.accent === "red" ? "border border-red-500/20" : "border border-zinc-200/60 dark:border-zinc-800/60"}`}
+            >
               {item.image && (
                 <img
                   src={optimizedImg(item.image, 900, 675)}
-                  alt={item.title}
+                  alt={`${item.title} — ${item.label} by Chathura Pramuditha Kulathunga`}
                   loading="lazy"
                   decoding="async"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
               )}
             </div>
-            <span class={`text-[11px] font-black uppercase tracking-[0.2em] mb-2 block ${item.accent === 'red' ? 'text-red-500' : item.accent === 'amber' ? 'text-amber-600 dark:text-amber-500' : 'text-zinc-400 dark:text-zinc-500'}`}>
+            <span
+              class={`text-[11px] font-black uppercase tracking-[0.2em] mb-2 block ${item.accent === "red" ? "text-red-500" : item.accent === "amber" ? "text-amber-600 dark:text-amber-500" : "text-zinc-400 dark:text-zinc-500"}`}
+            >
               {item.label}
             </span>
             <h2 class="text-2xl font-bold text-zinc-900 dark:text-white mb-2.5 group-hover:opacity-70 transition-opacity">
@@ -176,7 +210,9 @@ const tabs = [
             <p class="text-sm text-zinc-500 dark:text-zinc-400 mb-4 line-clamp-2 leading-relaxed">
               {item.summary}
             </p>
-            <div class={`h-0.5 w-12 group-hover:w-28 transition-all duration-500 ${item.accent === 'red' ? 'bg-red-500' : item.accent === 'amber' ? 'bg-amber-500' : 'bg-zinc-900 dark:bg-white'}`}></div>
+            <div
+              class={`h-0.5 w-12 group-hover:w-28 transition-all duration-500 ${item.accent === "red" ? "bg-red-500" : item.accent === "amber" ? "bg-amber-500" : "bg-zinc-900 dark:bg-white"}`}
+            ></div>
           </a>
         </li>
       ))}
@@ -195,92 +231,106 @@ const tabs = [
         ← View All Works
       </button>
     </div>
-
   </section>
 
-  <script id="vault-meta-json" type="application/json" set:html={JSON.stringify(sectorMeta)}></script>
+  <script
+    id="vault-meta-json"
+    type="application/json"
+    set:html={JSON.stringify(sectorMeta)}
+  ></script>
 
   <script>
-    const validSectors = ['all', 'software', 'cybersecurity', 'robotics', 'sports', 'music', 'psychology'];
-    const RETURN_KEY = 'ck_vault_return';
+    const validSectors = [
+      "all",
+      "software",
+      "cybersecurity",
+      "robotics",
+      "sports",
+      "music",
+      "psychology",
+    ];
+    const RETURN_KEY = "ck_vault_return";
 
     const initVault = () => {
-      if (!window.location.pathname.startsWith('/vault')) return;
+      if (!window.location.pathname.startsWith("/vault")) return;
 
       const params = new URLSearchParams(window.location.search);
-      if (params.get('sector') === 'credentials') {
-        window.location.replace('/credentials');
+      if (params.get("sector") === "credentials") {
+        window.location.replace("/credentials");
         return;
       }
 
-      const metaEl = document.getElementById('vault-meta-json');
-      const sectorMeta = metaEl ? JSON.parse(metaEl.textContent || '{}') : {};
-      const heading = document.getElementById('vault-heading');
-      const subtitle = document.getElementById('vault-subtitle');
-      const tabs = document.querySelectorAll('.vault-tab');
-      const cards = document.querySelectorAll('.vault-card');
-      const cardLinks = document.querySelectorAll('.vault-card a');
-      const emptyBox = document.getElementById('vault-empty');
-      const resetBtn = document.getElementById('vault-reset-btn');
+      const metaEl = document.getElementById("vault-meta-json");
+      const sectorMeta = metaEl ? JSON.parse(metaEl.textContent || "{}") : {};
+      const heading = document.getElementById("vault-heading");
+      const subtitle = document.getElementById("vault-subtitle");
+      const tabs = document.querySelectorAll(".vault-tab");
+      const cards = document.querySelectorAll(".vault-card");
+      const cardLinks = document.querySelectorAll(".vault-card a");
+      const emptyBox = document.getElementById("vault-empty");
+      const resetBtn = document.getElementById("vault-reset-btn");
 
-      let activeSector = 'all';
+      let activeSector = "all";
 
       const applySector = (sector: string, pushHistory = false) => {
-        const safe = validSectors.includes(sector) ? sector : 'all';
+        const safe = validSectors.includes(sector) ? sector : "all";
         activeSector = safe;
 
         if (pushHistory) {
-          const targetUrl = safe === 'all' ? '/vault' : `/vault?sector=${safe}`;
+          const targetUrl = safe === "all" ? "/vault" : `/vault?sector=${safe}`;
           if (window.location.pathname + window.location.search !== targetUrl) {
-            window.history.pushState({ sector: safe }, '', targetUrl);
+            window.history.pushState({ sector: safe }, "", targetUrl);
           }
         }
 
-        if (heading && sectorMeta[safe]) heading.textContent = sectorMeta[safe].title;
-        if (subtitle && sectorMeta[safe]) subtitle.textContent = sectorMeta[safe].subtitle;
+        if (heading && sectorMeta[safe])
+          heading.textContent = sectorMeta[safe].title;
+        if (subtitle && sectorMeta[safe])
+          subtitle.textContent = sectorMeta[safe].subtitle;
 
         tabs.forEach((tab) => {
-          const active = tab.getAttribute('data-sector-tab') === safe;
-          tab.classList.toggle('bg-zinc-900', active);
-          tab.classList.toggle('text-white', active);
-          tab.classList.toggle('border-zinc-900', active);
-          tab.classList.toggle('dark:bg-white', active);
-          tab.classList.toggle('dark:text-zinc-900', active);
-          tab.classList.toggle('dark:border-white', active);
-          tab.classList.toggle('text-zinc-500', !active);
-          tab.classList.toggle('dark:text-zinc-400', !active);
+          const active = tab.getAttribute("data-sector-tab") === safe;
+          tab.classList.toggle("bg-zinc-900", active);
+          tab.classList.toggle("text-white", active);
+          tab.classList.toggle("border-zinc-900", active);
+          tab.classList.toggle("dark:bg-white", active);
+          tab.classList.toggle("dark:text-zinc-900", active);
+          tab.classList.toggle("dark:border-white", active);
+          tab.classList.toggle("text-zinc-500", !active);
+          tab.classList.toggle("dark:text-zinc-400", !active);
         });
 
         let visibleCount = 0;
         cards.forEach((card) => {
-          const show = safe === 'all' || card.getAttribute('data-item-sector') === safe;
-          card.classList.toggle('hidden', !show);
+          const show =
+            safe === "all" || card.getAttribute("data-item-sector") === safe;
+          card.classList.toggle("hidden", !show);
           if (show) visibleCount++;
         });
 
-        emptyBox?.classList.toggle('hidden', visibleCount > 0);
+        emptyBox?.classList.toggle("hidden", visibleCount > 0);
       };
 
       tabs.forEach((tab) => {
         const el = tab as HTMLElement;
         if (el.dataset.bound) return;
-        el.dataset.bound = 'true';
-        el.addEventListener('click', () => {
-          applySector(el.getAttribute('data-sector-tab') || 'all', true);
+        el.dataset.bound = "true";
+        el.addEventListener("click", () => {
+          applySector(el.getAttribute("data-sector-tab") || "all", true);
         });
       });
 
       cardLinks.forEach((link) => {
         const el = link as HTMLAnchorElement;
         if (el.dataset.returnBound) return;
-        el.dataset.returnBound = 'true';
-        el.addEventListener('click', () => {
+        el.dataset.returnBound = "true";
+        el.addEventListener("click", () => {
           try {
             sessionStorage.setItem(
               RETURN_KEY,
               JSON.stringify({
                 sector: activeSector,
-                href: el.getAttribute('href') || '',
+                href: el.getAttribute("href") || "",
                 scrollY: window.scrollY,
                 shouldRestoreScroll: false,
               }),
@@ -290,11 +340,11 @@ const tabs = [
       });
 
       if (resetBtn && !resetBtn.dataset.bound) {
-        resetBtn.dataset.bound = 'true';
-        resetBtn.addEventListener('click', () => applySector('all', true));
+        resetBtn.dataset.bound = "true";
+        resetBtn.addEventListener("click", () => applySector("all", true));
       }
 
-      const initialSector = params.get('sector') || 'all';
+      const initialSector = params.get("sector") || "all";
       applySector(initialSector, false);
 
       // Restore scroll position near the clicked article when returning via the detail Back button
@@ -307,11 +357,19 @@ const tabs = [
             sessionStorage.setItem(RETURN_KEY, JSON.stringify(saved));
 
             requestAnimationFrame(() => {
-              if (typeof saved.scrollY === 'number') {
-                window.scrollTo({ top: saved.scrollY, behavior: 'instant' as ScrollBehavior });
+              if (typeof saved.scrollY === "number") {
+                window.scrollTo({
+                  top: saved.scrollY,
+                  behavior: "instant" as ScrollBehavior,
+                });
               } else if (saved.href) {
-                const target = document.querySelector(`.vault-card a[href="${saved.href}"]`);
-                target?.scrollIntoView({ block: 'center', behavior: 'instant' as ScrollBehavior });
+                const target = document.querySelector(
+                  `.vault-card a[href="${saved.href}"]`,
+                );
+                target?.scrollIntoView({
+                  block: "center",
+                  behavior: "instant" as ScrollBehavior,
+                });
               }
             });
           }
@@ -319,19 +377,22 @@ const tabs = [
       } catch {}
 
       if ((window as any).__ckVaultPopHandler) {
-        window.removeEventListener('popstate', (window as any).__ckVaultPopHandler);
+        window.removeEventListener(
+          "popstate",
+          (window as any).__ckVaultPopHandler,
+        );
       }
       (window as any).__ckVaultPopHandler = () => {
-        if (!window.location.pathname.startsWith('/vault')) return;
+        if (!window.location.pathname.startsWith("/vault")) return;
         const p = new URLSearchParams(window.location.search);
-        applySector(p.get('sector') || 'all', false);
+        applySector(p.get("sector") || "all", false);
       };
-      window.addEventListener('popstate', (window as any).__ckVaultPopHandler);
+      window.addEventListener("popstate", (window as any).__ckVaultPopHandler);
     };
 
     if (!(window as any).__ckVaultLoadBound) {
       (window as any).__ckVaultLoadBound = true;
-      document.addEventListener('astro:page-load', initVault);
+      document.addEventListener("astro:page-load", initVault);
     }
     initVault();
   </script>

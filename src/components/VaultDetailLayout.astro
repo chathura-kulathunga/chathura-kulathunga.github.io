@@ -1,8 +1,8 @@
 ---
-import { PortableText } from 'astro-portabletext';
-import Layout from '../layouts/Layout.astro';
-import SanityPortableImage from './SanityPortableImage.astro';
-import { optimizedImg } from '../lib/sanity';
+import { PortableText } from "astro-portabletext";
+import Layout from "../layouts/Layout.astro";
+import SanityPortableImage from "./SanityPortableImage.astro";
+import { optimizedImg } from "../lib/sanity";
 
 interface ActionLink {
   label: string;
@@ -14,7 +14,7 @@ interface Props {
   pageTitle: string;
   sectorLabel: string;
   sectorSlug: string;
-  accent?: 'neutral' | 'red' | 'amber';
+  accent?: "neutral" | "red" | "amber";
   dateLabel?: string;
   tags?: string[];
   coverImage?: any;
@@ -31,12 +31,12 @@ const {
   pageTitle,
   sectorLabel,
   sectorSlug,
-  accent = 'neutral',
+  accent = "neutral",
   dateLabel,
   tags = [],
   coverImage,
   summary,
-  summaryLabel = 'Overview',
+  summaryLabel = "Overview",
   body,
   gallery = [],
   primaryLink,
@@ -44,11 +44,11 @@ const {
 } = Astro.props;
 
 const tagClasses =
-  accent === 'red'
-    ? 'bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 text-red-700 dark:text-red-400'
-    : accent === 'amber'
-    ? 'bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 text-amber-700 dark:text-amber-400'
-    : 'bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300';
+  accent === "red"
+    ? "bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 text-red-700 dark:text-red-400"
+    : accent === "amber"
+      ? "bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 text-amber-700 dark:text-amber-400"
+      : "bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300";
 
 const portableComponents = {
   type: {
@@ -57,9 +57,14 @@ const portableComponents = {
 };
 ---
 
-<Layout title={pageTitle}>
+<Layout
+  title={pageTitle}
+  description={
+    summary || `${title} — ${sectorLabel} by Chathura Pramuditha Kulathunga.`
+  }
+  image={coverImage ? optimizedImg(coverImage, 1200, 630) : undefined}
+>
   <div class="max-w-4xl mx-auto px-6 md:px-16 py-10 md:py-14">
-
     <a
       id="vault-back-link"
       href={`/vault?sector=${sectorSlug}`}
@@ -71,7 +76,9 @@ const portableComponents = {
     </a>
 
     <header class="mb-10">
-      <span class={`text-[10px] font-black uppercase tracking-[0.3em] block mb-3 ${accent === 'red' ? 'text-red-500' : accent === 'amber' ? 'text-amber-500' : 'text-zinc-400 dark:text-zinc-500'}`}>
+      <span
+        class={`text-[10px] font-black uppercase tracking-[0.3em] block mb-3 ${accent === "red" ? "text-red-500" : accent === "amber" ? "text-amber-500" : "text-zinc-400 dark:text-zinc-500"}`}
+      >
         {sectorLabel}
       </span>
       <h1 class="text-3xl md:text-5xl lg:text-6xl font-black text-zinc-900 dark:text-white mb-5 tracking-tight leading-tight">
@@ -87,7 +94,9 @@ const portableComponents = {
       {tags && tags.length > 0 && (
         <div class="flex flex-wrap gap-2">
           {tags.map((tag) => (
-            <span class={`px-3.5 py-1.5 rounded-md text-[11px] font-bold uppercase tracking-wider ${tagClasses}`}>
+            <span
+              class={`px-3.5 py-1.5 rounded-md text-[11px] font-bold uppercase tracking-wider ${tagClasses}`}
+            >
               {tag}
             </span>
           ))}
@@ -99,7 +108,7 @@ const portableComponents = {
       <div class="w-full mb-12 rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 shadow-xl bg-zinc-100 dark:bg-zinc-900">
         <img
           src={optimizedImg(coverImage, 1280)}
-          alt={title}
+          alt={`${title} — ${sectorLabel} by Chathura Pramuditha Kulathunga`}
           fetchpriority="high"
           decoding="async"
           class="w-full h-auto max-h-[65vh] object-cover"
@@ -108,7 +117,9 @@ const portableComponents = {
     )}
 
     {summary && (
-      <div class={`mb-10 p-6 rounded-r-xl bg-zinc-100/80 dark:bg-zinc-900/80 border-l-4 ${accent === 'red' ? 'border-red-500' : accent === 'amber' ? 'border-amber-500' : 'border-zinc-900 dark:border-white'}`}>
+      <div
+        class={`mb-10 p-6 rounded-r-xl bg-zinc-100/80 dark:bg-zinc-900/80 border-l-4 ${accent === "red" ? "border-red-500" : accent === "amber" ? "border-amber-500" : "border-zinc-900 dark:border-white"}`}
+      >
         <h2 class="text-xs font-black text-zinc-900 dark:text-white mb-2 uppercase tracking-[0.25em]">
           {summaryLabel}
         </h2>
@@ -119,7 +130,8 @@ const portableComponents = {
     )}
 
     {body && (
-      <article class="prose max-w-none
+      <article
+        class="prose max-w-none
                       [&>h1]:text-3xl [&>h1]:font-bold [&>h1]:text-zinc-900 dark:[&>h1]:text-white [&>h1]:mt-12 [&>h1]:mb-5
                       [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:text-zinc-800 dark:[&>h2]:text-zinc-100 [&>h2]:mt-10 [&>h2]:mb-4
                       [&>h3]:text-xl [&>h3]:font-bold [&>h3]:text-zinc-800 dark:[&>h3]:text-zinc-200 [&>h3]:mt-8 [&>h3]:mb-3
@@ -127,7 +139,8 @@ const portableComponents = {
                       [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:mb-6 [&>ul]:text-zinc-600 dark:[&>ul]:text-zinc-400
                       [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:mb-6 [&>ol]:text-zinc-600 dark:[&>ol]:text-zinc-400
                       [&>li]:mb-2 [&>strong]:text-zinc-900 dark:[&>strong]:text-white
-                      [&>blockquote]:border-l-4 [&>blockquote]:border-zinc-300 dark:[&>blockquote]:border-zinc-700 [&>blockquote]:pl-4 [&>blockquote]:italic">
+                      [&>blockquote]:border-l-4 [&>blockquote]:border-zinc-300 dark:[&>blockquote]:border-zinc-700 [&>blockquote]:pl-4 [&>blockquote]:italic"
+      >
         <PortableText value={body} components={portableComponents} />
       </article>
     )}
@@ -142,7 +155,7 @@ const portableComponents = {
             <div class="rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900">
               <img
                 src={optimizedImg(photo, 900)}
-                alt={`${title} photo ${idx + 1}`}
+                alt={`${title} — ${sectorLabel} visual record ${idx + 1} by Chathura Pramuditha Kulathunga`}
                 loading="lazy"
                 decoding="async"
                 class="w-full h-64 object-cover hover:scale-105 transition-transform duration-500"
@@ -177,16 +190,17 @@ const portableComponents = {
         )}
       </div>
     )}
-
   </div>
 
   <script>
-    const RETURN_KEY = 'ck_vault_return';
-    const normalizePath = (p: string) => p.replace(/\/+$/, '');
+    const RETURN_KEY = "ck_vault_return";
+    const normalizePath = (p: string) => p.replace(/\/+$/, "");
 
     const initVaultBackLink = () => {
-      const backLink = document.getElementById('vault-back-link') as HTMLAnchorElement | null;
-      const backLabel = document.getElementById('vault-back-label');
+      const backLink = document.getElementById(
+        "vault-back-link",
+      ) as HTMLAnchorElement | null;
+      const backLabel = document.getElementById("vault-back-label");
       if (!backLink || !backLabel) return;
 
       let matched = false;
@@ -195,21 +209,25 @@ const portableComponents = {
         const raw = sessionStorage.getItem(RETURN_KEY);
         if (raw) {
           const saved = JSON.parse(raw);
-          if (saved.href && normalizePath(saved.href) === normalizePath(window.location.pathname)) {
+          if (
+            saved.href &&
+            normalizePath(saved.href) ===
+              normalizePath(window.location.pathname)
+          ) {
             matched = true;
-            if (saved.sector === 'all') {
-              backLink.setAttribute('href', '/vault');
-              backLabel.textContent = 'Back to All Works';
+            if (saved.sector === "all") {
+              backLink.setAttribute("href", "/vault");
+              backLabel.textContent = "Back to All Works";
             } else if (saved.sector) {
-              backLink.setAttribute('href', `/vault?sector=${saved.sector}`);
+              backLink.setAttribute("href", `/vault?sector=${saved.sector}`);
             }
           }
         }
       } catch {}
 
       if (!backLink.dataset.bound) {
-        backLink.dataset.bound = 'true';
-        backLink.addEventListener('click', () => {
+        backLink.dataset.bound = "true";
+        backLink.addEventListener("click", () => {
           if (!matched) return;
           try {
             const raw = sessionStorage.getItem(RETURN_KEY);
@@ -224,7 +242,7 @@ const portableComponents = {
 
     if (!(window as any).__ckDetailBackBound) {
       (window as any).__ckDetailBackBound = true;
-      document.addEventListener('astro:page-load', initVaultBackLink);
+      document.addEventListener("astro:page-load", initVaultBackLink);
     }
     initVaultBackLink();
   </script>

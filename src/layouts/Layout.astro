@@ -4,7 +4,7 @@ import { ClientRouter } from "astro:transitions";
 
 const {
   title = "Chathura Kulathunga | Software Engineer & CK Vault",
-  description = "Official portfolio and CK Vault of Chathura Kulathunga — Software Engineering undergraduate, full-stack developer, networking & cybersecurity enthusiast, and 1st Dan Shotokan Karate instructor.",
+  description = "Official portfolio and CK Vault of Chathura Pramuditha Kulathunga — Software Engineering undergraduate, full-stack developer, networking & cybersecurity enthusiast, and 1st Dan Shotokan Karate instructor.",
   image = "/Chathura-Kulathunga-2025.jpg",
 } = Astro.props;
 
@@ -19,9 +19,27 @@ const structuredData = {
       "@type": "Person",
       "@id": "https://chathurakulathunga.com/#person",
       name: "Chathura Kulathunga",
-      alternateName: ["A.C.P. Kulathunga", "CK Vault", "CK // Vault"],
+      givenName: "Chathura",
+      additionalName: "Pramuditha",
+      familyName: "Kulathunga",
+      alternateName: [
+        "Chathura Pramuditha Kulathunga",
+        "Chathura Pramuditha",
+        "Pramuditha Kulathunga",
+        "A.C.P. Kulathunga",
+        "Fox C",
+        "CK Vault",
+        "CK // Vault",
+      ],
       url: "https://chathurakulathunga.com/",
-      image: "https://chathurakulathunga.com/Chathura-Kulathunga-2025.jpg",
+      image: [
+        "https://chathurakulathunga.com/Chathura-Kulathunga-2025.jpg",
+        "https://chathurakulathunga.com/chathura-kulathunga-ananda-college.jpg",
+        "https://chathurakulathunga.com/chathura-kulathunga-software-engineering-workstation.jpg",
+        "https://chathurakulathunga.com/chathura-pramuditha-kulathunga-sitc-convocation.jpg",
+        "https://chathurakulathunga.com/chathura-kulathunga-shotokan-karate-sensei.jpg",
+        "https://chathurakulathunga.com/chathura-pramuditha-kulathunga-portrait.jpg",
+      ],
       jobTitle:
         "Software Engineering Undergraduate & Shotokan Karate Instructor",
       alumniOf: [
@@ -36,9 +54,11 @@ const structuredData = {
       ],
       sameAs: [
         "https://github.com/chathura-kulathunga",
-        "https://www.linkedin.com/in/chathura-kulathunga-b75817276",
+        "https://www.linkedin.com/in/chathurakulathunga/",
+        "https://www.instagram.com/_chathura_pramuditha_/",
       ],
     },
+
     {
       "@type": "WebSite",
       "@id": "https://chathurakulathunga.com/#website",
@@ -85,7 +105,8 @@ const navItems = [
 
     <!-- Primary SEO -->
     <meta name="description" content={description} />
-    <meta name="author" content="Chathura Kulathunga" />
+    <meta name="author" content="Chathura Pramuditha Kulathunga" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href={canonicalURL} />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
@@ -381,7 +402,7 @@ const navItems = [
               GitHub
             </a>
             <a
-              href="https://linkedin.com/in/chathura-kulathunga-b75817276"
+              href="https://www.linkedin.com/in/chathurakulathunga/"
               target="_blank"
               rel="noopener noreferrer"
               class="text-zinc-500 hover:text-[#0A66C2] transition-colors"
