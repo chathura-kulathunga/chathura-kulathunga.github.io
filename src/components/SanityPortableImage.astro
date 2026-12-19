@@ -3,13 +3,18 @@ import { optimizedImg } from '../lib/sanity';
 
 const { node } = Astro.props as any;
 const src = node?.asset ? optimizedImg(node, 1200) : '';
+const altText =
+  node?.alt?.trim() ||
+  node?.caption?.trim() ||
+  node?.fallbackAlt ||
+  'Portfolio visual by Chathura Pramuditha Kulathunga';
 ---
 
 {src && (
   <figure class="my-8">
     <img
       src={src}
-      alt={node.alt || node.caption || 'Technical diagram and project visual by Chathura Pramuditha Kulathunga'}
+      alt={altText}
       loading="lazy"
       decoding="async"
       class="w-full h-auto rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-lg"
