@@ -55,6 +55,26 @@ const portableComponents = {
     image: SanityPortableImage,
   },
 };
+
+const inlineImageCount = Array.isArray(body)
+  ? body.filter((block: any) => block?._type === "image" && block?.asset).length
+  : 0;
+
+let inlineImageIndex = 0;
+const enrichedBody = Array.isArray(body)
+  ? body.map((block: any) => {
+      if (block?._type === "image" && block?.asset) {
+        inlineImageIndex += 1;
+        const imageLabel =
+          inlineImageCount > 1 ? `image ${inlineImageIndex}` : "image";
+        return {
+          ...block,
+          fallbackAlt: `${title} — ${sectorLabel} ${imageLabel} by Chathura Pramuditha Kulathunga`,
+        };
+      }
+      return block;
+    })
+  : body;
 ---
 
 <Layout
@@ -141,7 +161,7 @@ const portableComponents = {
                       [&>li]:mb-2 [&>strong]:text-zinc-900 dark:[&>strong]:text-white
                       [&>blockquote]:border-l-4 [&>blockquote]:border-zinc-300 dark:[&>blockquote]:border-zinc-700 [&>blockquote]:pl-4 [&>blockquote]:italic"
       >
-        <PortableText value={body} components={portableComponents} />
+        <PortableText value={enrichedBody} components={portableComponents} />
       </article>
     )}
 
@@ -155,7 +175,11 @@ const portableComponents = {
             <div class="rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900">
               <img
                 src={optimizedImg(photo, 900)}
-                alt={`${title} — ${sectorLabel} visual record ${idx + 1} by Chathura Pramuditha Kulathunga`}
+                alt={
+                  photo?.alt?.trim() ||
+                  photo?.caption?.trim() ||
+                  `${title} — ${sectorLabel} ${gallery.length > 1 ? `visual record ${idx + 1}` : "visual record"} by Chathura Pramuditha Kulathunga`
+                }
                 loading="lazy"
                 decoding="async"
                 class="w-full h-64 object-cover hover:scale-105 transition-transform duration-500"

@@ -83,7 +83,7 @@ export const GET: APIRoute = async () => {
       }`
     ),
     sanityClient.fetch(
-      `*[_type == "credential" && isVisible != false]{
+      `*[_type == "credential" && isVisible != false] | order(coalesce(displayOrder, 999) asc, sortDate desc, _createdAt desc){
         title,
         issuer,
         certificateImage,
@@ -144,23 +144,34 @@ export const GET: APIRoute = async () => {
         });
       }
       if (Array.isArray(item.gallery)) {
+        const galleryCount = item.gallery.length;
         item.gallery.forEach((photo: any, idx: number) => {
           const url = optimizedImg(photo, 900);
           if (url) {
+            const label =
+              galleryCount > 1 ? `visual record ${idx + 1}` : 'visual record';
             imgs.push({
               loc: url,
-              title: `${item.title} — ${col.sector} visual record ${idx + 1} by Chathura Pramuditha Kulathunga`,
+              title:
+                photo?.alt?.trim() ||
+                photo?.caption?.trim() ||
+                `${item.title} — ${col.sector} ${label} by Chathura Pramuditha Kulathunga`,
             });
           }
         });
       }
       if (Array.isArray(item.bodyImages)) {
+        const bodyImageCount = item.bodyImages.length;
         item.bodyImages.forEach((node: any, idx: number) => {
           const url = optimizedImg(node, 1200);
           if (url) {
+            const label = bodyImageCount > 1 ? `image ${idx + 1}` : 'image';
             imgs.push({
               loc: url,
-              title: node.alt || node.caption || `${item.title} — Technical visual ${idx + 1} by Chathura Pramuditha Kulathunga`,
+              title:
+                node?.alt?.trim() ||
+                node?.caption?.trim() ||
+                `${item.title} — ${col.sector} ${label} by Chathura Pramuditha Kulathunga`,
             });
           }
         });
@@ -207,20 +218,20 @@ export const GET: APIRoute = async () => {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${pages
-  .map(
-    (page) => `  <url>
+      .map(
+        (page) => `  <url>
     <loc>${escapeXml(page.url)}</loc>
 ${page.images
-  .map(
-    (img) => `    <image:image>
+            .map(
+              (img) => `    <image:image>
       <image:loc>${escapeXml(img.loc)}</image:loc>
       <image:title>${escapeXml(img.title)}</image:title>
     </image:image>`
-  )
-  .join('\n')}
+            )
+            .join('\n')}
   </url>`
-  )
-  .join('\n')}
+      )
+      .join('\n')}
 </urlset>`;
 
   return new Response(xml, {
